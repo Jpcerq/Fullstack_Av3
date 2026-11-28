@@ -1,0 +1,29 @@
+# Dependências
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Build
+dist/
+build/
+
+# Variáveis de ambiente (nunca versionar chaves)
+.env
+.env.local
+.env.*.local
+
+# Dados brutos baixados (grandes demais para o repositório)
+etl/data/raw/
+
+# Configurações locais de ferramentas
+.mcp.json
+.claude/
+.vscode/
+.idea/
+
+# Sistema
+.DS_Store
+Thumbs.db
+*.log
