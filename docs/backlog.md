@@ -11,11 +11,11 @@ Legenda: `[ ]` pendente · `[~]` em andamento · `[x]` concluído
 - [x] Padrão de commits e fluxo de contribuição
 
 ## Etapa 2 — Investigação das bases
-- [ ] Levantar arquivos do Censo 2022 (agregados por bairro e por setor)
-- [ ] Verificar disponibilidade do IVS (IPEA) e a escala publicada
-- [ ] Verificar dados do Anuário Estatístico de Energia Elétrica (EPE)
+- [x] Levantar arquivos do Censo 2022 (agregados por bairro e por setor)
+- [~] Verificar disponibilidade do IVS (IPEA) e a escala publicada
+- [x] Verificar dados do Anuário Estatístico de Energia Elétrica (EPE)
 - [ ] Confirmar equivalência geográfica Beiru × Tancredo Neves nas malhas oficiais
-- [ ] Catálogo com pelo menos 12 indicadores candidatos
+- [x] Catálogo com pelo menos 12 indicadores candidatos
 
 ## Etapa 3 — ETL
 - [ ] Download reproduzível dos arquivos oficiais
