@@ -1,16 +1,40 @@
-# React + Vite
+# Frontend — Observatório Socioenergético
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Dashboard em React + Vite que consulta os dados persistidos no Supabase.
 
-Currently, two official plugins are available:
+## Rodando localmente
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+cd frontend
+cp .env.example .env   # preencha com a URL e a chave pública do Supabase
+npm install
+npm run dev
+```
 
-## React Compiler
+## Variáveis de ambiente
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| Variável | Descrição |
+|---|---|
+| `VITE_SUPABASE_URL` | URL do projeto Supabase |
+| `VITE_SUPABASE_PUBLISHABLE_KEY` | Chave pública (publishable/anon). Nunca usar a `service_role`. |
 
-## Expanding the Oxlint configuration
+## Deploy na Vercel
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+- **Root Directory:** `frontend`
+- **Framework Preset:** Vite
+- **Build Command:** `npm run build`
+- **Output Directory:** `dist`
+- Cadastrar as duas variáveis de ambiente acima no projeto da Vercel.
+
+O arquivo `vercel.json` redireciona todas as rotas para o `index.html`, permitindo a navegação
+entre as telas do React Router.
+
+## Telas
+
+| Rota | Tela |
+|---|---|
+| `/` | Visão geral |
+| `/comparativo` | Comparativo territorial |
+| `/mapa` | Mapa de vulnerabilidade |
+| `/energia` | Análise energética |
+| `/metodologia` | Metodologia e fontes |
