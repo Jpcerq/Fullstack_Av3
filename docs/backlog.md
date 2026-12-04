@@ -55,5 +55,5 @@ Legenda: `[ ]` pendente · `[~]` em andamento · `[x]` concluído
 ## Etapa 8 — Análise e apresentação
 - [x] Responder ao desafio analítico (8 perguntas)
 - [x] IEVS exploratório (com testes de sensibilidade)
-- [ ] Relatório comparativo dos dois bairros
+- [x] Relatório comparativo dos dois bairros (`docs/relatorio-comparativo.md`)
 - [ ] Apresentação e demonstração
