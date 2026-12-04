@@ -25,17 +25,18 @@ Status de disponibilidade (verificação em 28/11/2026):
 | 9 | Habitacional | % domicílios com água da rede geral | IBGE — `caracteristicas_domicilio` | Bairro | 2022 | Derivado | domicílios com rede geral ÷ domicílios × 100 | ✅ |
 | 10 | Habitacional | % domicílios com esgotamento adequado | IBGE — `caracteristicas_domicilio` | Bairro | 2022 | Derivado | (rede geral/pluvial + fossa ligada à rede) ÷ domicílios × 100 | ✅ |
 | 11 | Habitacional | % domicílios com lixo coletado | IBGE — `caracteristicas_domicilio` | Bairro | 2022 | Derivado | domicílios com coleta ÷ domicílios × 100 | ✅ |
-| 12 | Econômica | Rendimento médio do responsável pelo domicílio | IBGE — Censo 2022 | Bairro/setor | 2022 | Observado | — | ⚠️ |
-| 13 | Econômica | Concentração de baixa renda | IBGE — Censo 2022 | Bairro/setor | 2022 | Derivado | responsáveis até ½ ou 1 salário mínimo ÷ total × 100 (corte a definir) | ⚠️ |
-| 14 | Urbana | Iluminação pública, pavimentação e arborização no entorno | IBGE — Censo 2022 (entorno) | Bairro/setor | 2022 | Observado | — | ⚠️ |
-| 15 | Social | IVS e subíndices (infraestrutura, capital humano, renda e trabalho) | IPEA — Atlas IVS | Município/UDH | a confirmar | Observado | não publicado por bairro | ⚠️ |
-| 16 | Energética | Existência de energia elétrica no domicílio | IBGE — Censo 2022 | Bairro | 2022 | Observado | confirmar se o tema foi investigado em 2022 | ⚠️ |
+| 12 | Econômica | Rendimento médio e mediano do responsável pelo domicílio | IBGE — `renda_responsavel` | Bairro/setor | 2022 | Observado | V06004 / V06006 | ✅ |
+| 13 | Econômica | Concentração de baixa renda | IBGE — `renda_responsavel` | Bairro/setor | 2022 | Derivado | mediana ÷ salário mínimo de 2022 (sem faixas de renda publicadas) | ✅ |
+| 14 | Urbana | Iluminação pública, pavimentação, calçada, bueiro e arborização no entorno | IBGE — `entorno_domicílios` | Bairro/setor | 2022 | Derivado | V050xx ÷ V05000 × 100 | ✅ |
+| 15 | Social | IVS e subíndices (infraestrutura, capital humano, renda e trabalho) | IPEA — Atlas IVS | Município/UDH | 2010 | Observado | não publicado por bairro | ✅ |
+| 16 | Energética | Existência de energia elétrica no domicílio | IBGE — Censo 2022 | Bairro | 2022 | Observado | não consta nos agregados de 2022 | ❌ |
 | 17 | Energética | Consumo residencial de energia elétrica — Bahia (MWh) | EPE — `Dados brutos.xlsx` | Estado | série anual | Observado | contexto estadual | ✅ |
 | 18 | Energética | Consumidores residenciais — Bahia | EPE — `Dados brutos.xlsx` | Estado | série anual | Observado | contexto estadual | ✅ |
 | 19 | Energética | Consumo médio residencial por consumidor — Bahia (kWh/mês) | EPE — `Dados brutos.xlsx` | Estado | série anual | Derivado | consumo (kWh) ÷ consumidores ÷ 12 | ✅ |
-| 20 | Socioenergética | Associação entre baixa renda e condições de moradia | Indicadores 9–13 | Bairro | 2022 | Proxy | depende dos indicadores ⚠️ 12–13; não comprova pobreza energética | ⚠️ |
+| 20 | Socioenergética | IEVS exploratório (renda, habitação, entorno) | Indicadores 9–14 | Bairro | 2022 | Proxy | min–máx entre os bairros de Salvador; não comprova pobreza energética | ✅ |
 
-**Total:** 20 indicadores candidatos, 13 com arquivo localizado.
+**Total:** 20 indicadores candidatos, 19 com disponibilidade verificada (o nº 16 não existe nos agregados de 2022).
+A versão implementada tem **42 indicadores** — o dicionário completo está em `etl/indicadores.py` e na tela *Metodologia e fontes*.
 
 ## Limitações já identificadas
 

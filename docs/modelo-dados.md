@@ -85,3 +85,19 @@ where territorio_tipo = 'bairro'
 - Dados da EPE são gravados no território **Bahia** (`tipo = 'estado'`), nunca replicados nos
   bairros.
 - Leitura pública via RLS; escrita apenas pelo ETL com a chave `service_role`.
+- O IVS do IPEA é gravado no município e nas UDHs (`tipo = 'udh'`, filhas do bairro a que o nome
+  se refere), nunca como valor de bairro.
+
+## Migration 4 — códigos e geometrias
+
+`20261204000004_codigos_geometrias.sql` acrescenta:
+
+| Tabela | Coluna | Uso |
+|---|---|---|
+| `indicadores` | `codigo` (único) | Chave estável usada pelo ETL e pelo frontend (ex.: `pct_esgoto_adequado`) |
+| `fontes` | `codigo` (único) | Chave estável da fonte (ex.: `ibge_renda`) |
+| `territories` | `geometria` (jsonb) | Polígono GeoJSON simplificado dos bairros e setores, lido pelo mapa |
+| `analyses` | `ordem`, `pergunta` | Ordem e pergunta do desafio analítico |
+
+A view `vw_observacoes` passa a expor `indicador_codigo`, `fonte_codigo` e `territorio_pai_id`.
+A carga é feita por `supabase/seed.sql`, gerado por `etl/03_gerar_seed.py`.
