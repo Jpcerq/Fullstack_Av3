@@ -5,6 +5,7 @@ const telas = [
   { to: '/comparativo', label: 'Comparativo' },
   { to: '/mapa', label: 'Mapa' },
   { to: '/energia', label: 'Análise energética' },
+  { to: '/analises', label: 'Análise territorial' },
   { to: '/metodologia', label: 'Metodologia e fontes' },
 ]
 
