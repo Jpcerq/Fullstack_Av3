@@ -10,12 +10,17 @@ export const CODIGOS = {
 }
 
 // Cores fixas por território (a cor acompanha o território, nunca a posição).
-// Três primeiros slots da paleta categórica validada (seguros para daltonismo).
+// Cores da paleta do site: verde e laranja para os bairros (contraste de luminosidade alto,
+// legível para daltonismo) e cinza para Salvador, que aparece só como referência.
 export const CORES = {
-  [CODIGOS.beiru]: '#257de0',
-  [CODIGOS.pernambues]: '#f47230',
-  [CODIGOS.salvador]: '#00b894',
+  [CODIGOS.beiru]: '#1f6b57',
+  [CODIGOS.pernambues]: '#e07b39',
+  [CODIGOS.salvador]: '#b3bcb6',
 }
+
+// Cores auxiliares dos gráficos.
+export const GRADE = '#e4e8df'
+export const REFERENCIA = '#66726e'
 
 export const NOMES_CURTOS = {
   [CODIGOS.beiru]: 'Beiru/Tancredo Neves',
@@ -155,13 +160,31 @@ export function formatar(valor, unidade = '') {
   if (valor === null || valor === undefined || Number.isNaN(Number(valor))) return '—'
   const v = Number(valor)
   if (unidade.startsWith('R$')) return fmtReal.format(v)
-  if (unidade === '%') return `${fmt1.format(v)}%`
+  // Valores positivos abaixo de 0,05% arredondariam para "0,0%" e esconderiam que existem.
+  if (unidade === '%') return v > 0 && v < 0.05 ? '<0,1%' : `${fmt1.format(v)}%`
   if (unidade.startsWith('índice')) return fmt3.format(v)
   if (unidade.startsWith('posição')) return `${fmtInteiro.format(v)}º`
   if (Math.abs(v) >= 1000 || ['pessoas', 'domicílios', 'unidades consumidoras'].includes(unidade)) return fmtInteiro.format(v)
   return fmt1.format(v)
 }
 
+// Unidade exibida ao lado do valor nos cartões. Vazia quando o formato já deixa a unidade clara
+// (%, R$, índice, posição) ou quando é uma contagem simples.
+const UNIDADES_IMPLICITAS = ['%', 'pessoas', 'domicílios', 'unidades consumidoras', 'razão']
+export function sufixoUnidade(unidade = '') {
+  if (!unidade || UNIDADES_IMPLICITAS.includes(unidade)) return ''
+  if (unidade.startsWith('R$') || unidade.startsWith('índice') || unidade.startsWith('posição')) return ''
+  if (unidade.startsWith('kWh/mês')) return 'kWh/mês'
+  return unidade
+}
+
 export function formatarNumero(v, casas = 1) {
   return new Intl.NumberFormat('pt-BR', { maximumFractionDigits: casas }).format(v)
+}
+
+/** Diferença com sinal: 1 casa decimal, ou 2 quando é menor que 0,1 (para não virar "+0,0"). */
+export function formatarDiferenca(v) {
+  const casas = Math.abs(v) < 0.1 ? 2 : 1
+  const texto = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: casas, maximumFractionDigits: casas }).format(v)
+  return v > 0 ? `+${texto}` : texto
 }

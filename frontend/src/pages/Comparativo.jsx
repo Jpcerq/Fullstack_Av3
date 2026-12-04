@@ -17,10 +17,13 @@ import {
   CODIGOS,
   CORES,
   DIMENSOES,
+  GRADE,
+  REFERENCIA,
   NOMES_CURTOS,
   buscarObservacoes,
   buscarUdhs,
   formatar,
+  formatarDiferenca,
   formatarNumero,
   indexar,
   useConsulta,
@@ -107,7 +110,7 @@ export default function Comparativo() {
             <h2>Indicadores percentuais — {DIMENSOES[dimensao]}</h2>
             <ResponsiveContainer width="100%" height={Math.max(260, dadosBarras.length * 70)}>
               <BarChart data={dadosBarras} layout="vertical" barGap={2} margin={{ left: 10, right: 20 }}>
-                <CartesianGrid horizontal={false} stroke="#e4e7eb" />
+                <CartesianGrid horizontal={false} stroke={GRADE} />
                 <XAxis type="number" domain={[0, 100]} unit="%" tickLine={false} />
                 <YAxis type="category" dataKey="indicador" width={200} tickLine={false} tick={{ fontSize: 12 }} />
                 <Tooltip formatter={(v) => `${formatarNumero(v)}%`} />
@@ -131,7 +134,7 @@ export default function Comparativo() {
             </p>
             <ResponsiveContainer width="100%" height={280}>
               <BarChart data={ievs} barGap={2}>
-                <CartesianGrid vertical={false} stroke="#e4e7eb" />
+                <CartesianGrid vertical={false} stroke={GRADE} />
                 <XAxis dataKey="dimensao" tickLine={false} />
                 <YAxis domain={[0, 1]} tickLine={false} axisLine={false} />
                 <Tooltip formatter={(v) => formatar(v, 'índice')} />
@@ -182,10 +185,10 @@ export default function Comparativo() {
                         </td>
                       ))}
                       <td className="num">
-                        {d.abs == null || posicao ? '—' : `${d.abs > 0 ? '+' : ''}${formatarNumero(d.abs, 2)}${d.pp ? ' p.p.' : ''}`}
+                        {d.abs == null || posicao ? '—' : `${formatarDiferenca(d.abs)}${d.pp ? ' p.p.' : ''}`}
                       </td>
                       <td className="num">
-                        {d.pct == null || posicao ? '—' : `${d.pct > 0 ? '+' : ''}${formatarNumero(d.pct)}%`}
+                        {d.pct == null || posicao ? '—' : `${formatarDiferenca(d.pct)}%`}
                       </td>
                     </tr>
                   )
@@ -203,18 +206,18 @@ export default function Comparativo() {
         <h2>IVS do IPEA nas UDHs que citam os bairros (2010)</h2>
         <p className="painel__legenda">
           UDHs (Unidades de Desenvolvimento Humano) não coincidem com os bairros do IBGE: a associação é feita pelo nome e
-          serve só como contexto. A linha tracejada é o IVS de Salvador ({formatar(ivsSalvador, 'índice')}). Barras azuis:
-          UDHs de Beiru/Tancredo Neves; laranjas: UDHs de Pernambués.
+          serve só como contexto. A linha tracejada é o IVS de Salvador ({formatar(ivsSalvador, 'índice')}). Barras verdes:
+          UDHs de Beiru/Tancredo Neves; laranja: UDHs de Pernambués.
         </p>
         <Estado carregando={udhs.carregando} erro={udhs.erro} vazio={!dadosUdh.length}>
           <ResponsiveContainer width="100%" height={Math.max(300, dadosUdh.length * 40)}>
             <BarChart data={dadosUdh} layout="vertical" margin={{ left: 10, right: 30 }}>
-              <CartesianGrid horizontal={false} stroke="#e4e7eb" />
+              <CartesianGrid horizontal={false} stroke={GRADE} />
               <XAxis type="number" domain={[0, 0.6]} tickLine={false} />
-              <YAxis type="category" dataKey="udh" width={300} tickLine={false} tick={{ fontSize: 11 }} />
+              <YAxis type="category" dataKey="udh" width={300} tickLine={false} tick={{ fontSize: 12 }} />
               <Tooltip formatter={(v) => formatar(v, 'índice')} />
               {ivsSalvador != null && (
-                <ReferenceLine x={ivsSalvador} stroke="#52606d" strokeDasharray="4 4" label={{ value: 'Salvador', position: 'top', fontSize: 11 }} />
+                <ReferenceLine x={ivsSalvador} stroke={REFERENCIA} strokeDasharray="4 4" label={{ value: 'Salvador', position: 'top', fontSize: 12 }} />
               )}
               <Bar dataKey="ivs" name="IVS" radius={[0, 4, 4, 0]} barSize={14} shape={(p) => <rect x={p.x} y={p.y} width={p.width} height={p.height} rx={3} fill={p.payload.cor} />} />
             </BarChart>
