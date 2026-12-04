@@ -279,5 +279,5 @@ energética.
 
 ---
 
-*Dados acessados em 04/12/2026. Reprodução: `etl/README.md`. Fórmulas e limitações de cada
+*Dados acessados em 25/11/2026. Reprodução: `etl/README.md`. Fórmulas e limitações de cada
 indicador: tela "Metodologia e fontes" do dashboard.*
