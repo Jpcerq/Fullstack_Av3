@@ -21,6 +21,7 @@ import {
   buscarObservacoes,
   buscarUdhs,
   formatar,
+  formatarDiferenca,
   formatarNumero,
   indexar,
   useConsulta,
@@ -182,10 +183,10 @@ export default function Comparativo() {
                         </td>
                       ))}
                       <td className="num">
-                        {d.abs == null || posicao ? '—' : `${d.abs > 0 ? '+' : ''}${formatarNumero(d.abs, 2)}${d.pp ? ' p.p.' : ''}`}
+                        {d.abs == null || posicao ? '—' : `${formatarDiferenca(d.abs)}${d.pp ? ' p.p.' : ''}`}
                       </td>
                       <td className="num">
-                        {d.pct == null || posicao ? '—' : `${d.pct > 0 ? '+' : ''}${formatarNumero(d.pct)}%`}
+                        {d.pct == null || posicao ? '—' : `${formatarDiferenca(d.pct)}%`}
                       </td>
                     </tr>
                   )
