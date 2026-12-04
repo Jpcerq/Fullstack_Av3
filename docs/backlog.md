@@ -12,48 +12,48 @@ Legenda: `[ ]` pendente · `[~]` em andamento · `[x]` concluído
 
 ## Etapa 2 — Investigação das bases
 - [x] Levantar arquivos do Censo 2022 (agregados por bairro e por setor)
-- [~] Verificar disponibilidade do IVS (IPEA) e a escala publicada
+- [x] Verificar disponibilidade do IVS (IPEA) e a escala publicada (município e UDH, base 2010)
 - [x] Verificar dados do Anuário Estatístico de Energia Elétrica (EPE)
-- [ ] Confirmar equivalência geográfica Beiru × Tancredo Neves nas malhas oficiais
+- [x] Confirmar equivalência geográfica Beiru × Tancredo Neves nas malhas oficiais (bairro único `Beiru / Tancredo Neves`, código 2927408018)
 - [x] Catálogo com pelo menos 12 indicadores candidatos
 
 ## Etapa 3 — ETL
-- [ ] Download reproduzível dos arquivos oficiais
-- [ ] Leitura de CSV/XLSX e padronização de variáveis
-- [ ] Tratamento de ausências e sigilo (valores suprimidos)
-- [ ] Validação dos códigos IBGE dos territórios
-- [ ] Geração das saídas processadas
-- [ ] Relatório de qualidade dos dados
+- [x] Download reproduzível dos arquivos oficiais
+- [x] Leitura de CSV/XLSX e padronização de variáveis
+- [x] Tratamento de ausências e sigilo (valores suprimidos)
+- [x] Validação dos códigos IBGE dos territórios
+- [x] Geração das saídas processadas
+- [x] Relatório de qualidade dos dados
 
 ## Etapa 4 — Supabase
-- [ ] Modelar tabelas (territórios, fontes, indicadores, observações, análises)
-- [ ] Criar esquema SQL / migrations
-- [ ] Configurar políticas de acesso (RLS)
-- [ ] Importar dados reais
-- [ ] Consultas SQL por bairro, ano, fonte e dimensão
+- [x] Modelar tabelas (territórios, fontes, indicadores, observações, análises)
+- [x] Criar esquema SQL / migrations
+- [x] Configurar políticas de acesso (RLS)
+- [x] Importar dados reais (`supabase/seed.sql` executado no projeto `jntrggdltcmydgkgupzs`: 1.765 observações)
+- [x] Consultas SQL por bairro, ano, fonte e dimensão (`supabase/consultas.sql`)
 
 ## Etapa 5 — Frontend
-- [ ] Projeto React + Vite
-- [ ] Conexão com o Supabase (somente chave pública)
-- [ ] Navegação entre as 5 telas
-- [ ] Filtros e componentes reutilizáveis
-- [ ] Layout responsivo
+- [x] Projeto React + Vite
+- [x] Conexão com o Supabase (somente chave pública)
+- [x] Navegação entre as telas (5 obrigatórias + análise territorial)
+- [x] Filtros e componentes reutilizáveis
+- [x] Layout responsivo
 
 ## Etapa 6 — Gráficos e mapa
-- [ ] Tela 1 — Visão geral
-- [ ] Tela 2 — Comparativo territorial
-- [ ] Tela 3 — Mapa de vulnerabilidade (Leaflet)
-- [ ] Tela 4 — Análise energética
-- [ ] Tela 5 — Metodologia e fontes
-- [ ] Pelo menos 6 visualizações funcionais
+- [x] Tela 1 — Visão geral
+- [x] Tela 2 — Comparativo territorial
+- [x] Tela 3 — Mapa de vulnerabilidade (Leaflet)
+- [x] Tela 4 — Análise energética
+- [x] Tela 5 — Metodologia e fontes
+- [x] Pelo menos 6 visualizações funcionais (9 gráficos + mapa)
 
 ## Etapa 7 — Deploy
-- [ ] Conectar GitHub à Vercel
-- [ ] Configurar variáveis de ambiente
-- [ ] Testar build e atualização por commit
+- [x] Conectar GitHub à Vercel (https://fullstack-av3.vercel.app/)
+- [x] Configurar variáveis de ambiente (`VITE_SUPABASE_URL` e `VITE_SUPABASE_PUBLISHABLE_KEY`, somente chave pública)
+- [x] Testar build e atualização por commit (merge do PR #6 na `main` publicado automaticamente)
 
 ## Etapa 8 — Análise e apresentação
-- [ ] Responder ao desafio analítico (8 perguntas)
-- [ ] IEVS exploratório (opcional)
-- [ ] Relatório comparativo dos dois bairros
+- [x] Responder ao desafio analítico (8 perguntas)
+- [x] IEVS exploratório (com testes de sensibilidade)
+- [x] Relatório comparativo dos dois bairros (`docs/relatorio-comparativo.md`)
 - [ ] Apresentação e demonstração

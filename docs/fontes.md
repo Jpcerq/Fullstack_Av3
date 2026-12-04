@@ -1,7 +1,7 @@
 # Catálogo de fontes oficiais
 
 Levantamento inicial das bases públicas utilizadas no observatório.
-Data da verificação: **28/11/2026**.
+Data da verificação: **28/11/2026**; atualizado em **04/12/2026** durante o ETL.
 
 ## 1. IBGE — Censo Demográfico 2022
 
@@ -35,9 +35,18 @@ Arquivos de apoio:
 
 Página do Censo 2022: <https://www.ibge.gov.br/estatisticas/sociais/populacao/22827-censo-demografico-2022.html>
 
-> **Atenção:** não foram encontrados arquivos de **rendimento** nem de **características do
-> entorno** (iluminação pública, pavimentação, arborização) na pasta de agregados por bairro.
-> Esses temas precisam ser procurados em outras publicações do Censo 2022 antes do ETL.
+**Rendimento e entorno** (localizados em 04/12/2026, em pastas próprias do Censo 2022):
+
+| Pasta | Arquivos usados | Tema |
+|---|---|---|
+| `Agregados_por_Setores_Censitarios_Rendimento_do_Responsavel/` | `Agregados_por_{bairros,municipios,setores}_renda_responsavel_BR_20260508_csv.zip` | Rendimento médio e mediano do responsável (V06001–V06006) |
+| `Agregados_por_Setores_Censitarios_Caracteristicas_urbanisticas_do_entorno_dos_domicilios/` | `Agregados_por_{bairros,municipios,setores}_entorno_domicílios_BR.zip` | Iluminação pública, pavimentação, calçada, bueiro, arborização (V05000–V05034) |
+
+Observações: o rendimento é publicado só como média e mediana (sem faixas). Os agregados do
+Censo 2022 **não** trazem variável de existência de energia elétrica no domicílio.
+
+**Equivalência Beiru × Tancredo Neves:** nos agregados e na malha do Censo 2022 o bairro
+oficial é um só, `Beiru / Tancredo Neves`, código **2927408018** (Pernambués: **2927408117**).
 
 ## 2. IPEA — Atlas da Vulnerabilidade Social
 
@@ -45,15 +54,19 @@ Página do Censo 2022: <https://www.ibge.gov.br/estatisticas/sociais/populacao/2
 
 - Índice de Vulnerabilidade Social (IVS) e subíndices: Infraestrutura Urbana, Capital Humano,
   Renda e Trabalho.
-- **A confirmar:** a escala publicada para Salvador (município ou Unidade de Desenvolvimento
-  Humano — UDH) e o ano de referência. O IVS não é publicado por bairro do IBGE; qualquer
-  associação com Beiru/Tancredo Neves e Pernambués precisa ser justificada.
+- **Escala confirmada:** município e UDH (Unidade de Desenvolvimento Humano), base Censo
+  2010 (também há 2000). Não há IVS por bairro do IBGE.
+- Coleta: API pública usada pela tela *Consulta → Tabela* do site
+  (`POST https://ivs.ipea.gov.br/api/api/getgrid`), automatizada em `etl/01_download.py`.
+- UDHs ligadas aos bairros pelo nome: 3 de Beiru/Tancredo Neves e 5 de Pernambués
+  (lista em `etl/config.py`). A correspondência é aproximada e serve só como contexto.
 
 ## 3. EPE — Anuário Estatístico de Energia Elétrica
 
 <https://www.epe.gov.br/pt/publicacoes-dados-abertos/dados-abertos/dados-do-anuario-estatistico-de-energia-eletrica>
 
-- Arquivo localizado na página: `Dados brutos.xlsx`.
+- Arquivo localizado na página: `Dados brutos.xlsx` (mensal, 2011–2025, por UF, classe, subclasse
+  Baixa Renda e faixa de consumo).
 - Dados de consumo e número de consumidores por classe (incluindo residencial).
 - Escala: **estadual** (Bahia). Não existe recorte por bairro — os valores servem apenas como
   contexto e **não** devem ser atribuídos aos bairros.
