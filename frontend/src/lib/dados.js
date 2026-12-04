@@ -162,6 +162,16 @@ export function formatar(valor, unidade = '') {
   return fmt1.format(v)
 }
 
+// Unidade exibida ao lado do valor nos cartões. Vazia quando o formato já deixa a unidade clara
+// (%, R$, índice, posição) ou quando é uma contagem simples.
+const UNIDADES_IMPLICITAS = ['%', 'pessoas', 'domicílios', 'unidades consumidoras', 'razão']
+export function sufixoUnidade(unidade = '') {
+  if (!unidade || UNIDADES_IMPLICITAS.includes(unidade)) return ''
+  if (unidade.startsWith('R$') || unidade.startsWith('índice') || unidade.startsWith('posição')) return ''
+  if (unidade.startsWith('kWh/mês')) return 'kWh/mês'
+  return unidade
+}
+
 export function formatarNumero(v, casas = 1) {
   return new Intl.NumberFormat('pt-BR', { maximumFractionDigits: casas }).format(v)
 }
