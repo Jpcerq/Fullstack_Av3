@@ -3,10 +3,10 @@ import { CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Tooltip, X
 import CabecalhoTela from '../components/CabecalhoTela.jsx'
 import CartaoIndicador from '../components/CartaoIndicador.jsx'
 import Estado from '../components/Estado.jsx'
-import { CODIGOS, buscarObservacoes, formatar, formatarNumero, useConsulta } from '../lib/dados.js'
+import { CODIGOS, GRADE, buscarObservacoes, formatar, formatarNumero, useConsulta } from '../lib/dados.js'
 
-const AZUL = '#257de0'
-const LARANJA = '#f47230'
+const VERDE = '#1f6b57'
+const LARANJA = '#e07b39'
 
 function serie(obs, codigos) {
   const anos = {}
@@ -25,13 +25,13 @@ function Grafico({ titulo, legenda, dados, linhas, unidade, formatoEixo }) {
       {legenda && <p className="painel__legenda">{legenda}</p>}
       <ResponsiveContainer width="100%" height={280}>
         <LineChart data={dados} margin={{ top: 10, right: 20, left: 10, bottom: 0 }}>
-          <CartesianGrid vertical={false} stroke="#e4e7eb" />
-          <XAxis dataKey="ano" tickLine={false} />
-          <YAxis tickLine={false} axisLine={false} tickFormatter={formatoEixo} width={70} />
+          <CartesianGrid vertical={false} stroke={GRADE} />
+          <XAxis dataKey="ano" tickLine={false} tick={{ fontSize: 12 }} />
+          <YAxis tickLine={false} axisLine={false} tickFormatter={formatoEixo} width={70} tick={{ fontSize: 12 }} />
           <Tooltip formatter={(v) => formatar(v, unidade)} labelFormatter={(a) => `Ano ${a}`} />
           {linhas.length > 1 && <Legend />}
           {linhas.map((l) => (
-            <Line key={l.chave} dataKey={l.chave} name={l.nome} stroke={l.cor} strokeWidth={2} dot={{ r: 4 }} activeDot={{ r: 6 }} />
+            <Line key={l.chave} dataKey={l.chave} name={l.nome} stroke={l.cor} strokeWidth={2} dot={{ r: 3 }} activeDot={{ r: 5 }} />
           ))}
         </LineChart>
       </ResponsiveContainer>
@@ -91,7 +91,7 @@ export default function Energia() {
           unidade="kWh/mês"
           formatoEixo={(v) => `${v} kWh`}
           linhas={[
-            { chave: 'epe_consumo_medio', nome: 'Todos os residenciais', cor: AZUL },
+            { chave: 'epe_consumo_medio', nome: 'Todos os residenciais', cor: VERDE },
             { chave: 'epe_consumo_medio_baixa_renda', nome: 'Baixa Renda (Tarifa Social)', cor: LARANJA },
           ]}
         />
@@ -103,7 +103,7 @@ export default function Energia() {
           unidade="%"
           formatoEixo={(v) => `${v}%`}
           linhas={[
-            { chave: 'epe_pct_baixa_renda', nome: 'Na Tarifa Social', cor: AZUL },
+            { chave: 'epe_pct_baixa_renda', nome: 'Na Tarifa Social', cor: VERDE },
             { chave: 'epe_pct_ate_100kwh', nome: 'Consomem até 100 kWh/mês', cor: LARANJA },
           ]}
         />
@@ -113,7 +113,7 @@ export default function Energia() {
           dados={serie(dados, ['epe_consumidores_residenciais'])}
           unidade="unidades"
           formatoEixo={(v) => `${formatarNumero(v / 1e6)} mi`}
-          linhas={[{ chave: 'epe_consumidores_residenciais', nome: 'Consumidores', cor: AZUL }]}
+          linhas={[{ chave: 'epe_consumidores_residenciais', nome: 'Consumidores', cor: VERDE }]}
         />
       </Estado>
     </>

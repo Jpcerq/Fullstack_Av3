@@ -17,9 +17,9 @@ const CAMADAS = [
   { codigo: 'populacao', rotulo: 'População residente', unidade: 'pessoas', inverter: false },
 ]
 
-// Rampa sequencial de um só tom (azul), do claro ao escuro. Escuro = mais vulnerável/maior.
-const RAMPA = ['#cce3fd', '#84b9f3', '#338ced', '#2370cd', '#0e3d7e']
-const SEM_DADO = '#e4e7eb'
+// Rampa sequencial no verde do site, do claro ao escuro. Escuro = mais vulnerável/maior.
+const RAMPA = ['#e3efe6', '#b5d3bf', '#7aae92', '#3f7f67', '#173f38']
+const SEM_DADO = '#e4e8df'
 
 // Enquadra o mapa nos limites dos dois bairros.
 function Enquadrar({ colecao }) {

@@ -3,7 +3,7 @@ import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAx
 import CabecalhoTela from '../components/CabecalhoTela.jsx'
 import CartaoIndicador from '../components/CartaoIndicador.jsx'
 import Estado from '../components/Estado.jsx'
-import { CODIGOS, CORES, buscarBairros, buscarObservacoes, formatarNumero, indexar, useConsulta } from '../lib/dados.js'
+import { CODIGOS, CORES, GRADE, buscarBairros, buscarObservacoes, formatarNumero, indexar, useConsulta } from '../lib/dados.js'
 
 const GRUPOS = [
   { titulo: 'População e domicílios', codigos: ['populacao', 'domicilios_ocupados', 'media_moradores', 'densidade'] },
@@ -73,7 +73,7 @@ export default function VisaoGeral() {
           <p className="painel__legenda">Percentual da população por faixa de idade — {nomeBairro} e Salvador.</p>
           <ResponsiveContainer width="100%" height={280}>
             <BarChart data={etaria} barGap={2} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
-              <CartesianGrid vertical={false} stroke="#e4e7eb" />
+              <CartesianGrid vertical={false} stroke={GRADE} />
               <XAxis dataKey="faixa" tickLine={false} />
               <YAxis unit="%" tickLine={false} axisLine={false} />
               <Tooltip formatter={(v) => `${formatarNumero(v)}%`} />
