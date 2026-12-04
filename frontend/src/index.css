@@ -116,6 +116,7 @@ strong, b { font-weight: 600; }
 .migalhas strong { color: var(--ink); font: 500 12px 'DM Mono', monospace; }
 .migalhas i { color: var(--ink-muted); font-style: normal; }
 .barra-superior__acoes { display: flex; align-items: center; gap: 20px; }
+.migalhas, .tag-ano, .status-conexao { white-space: nowrap; }
 .tag-ano { padding: 4px 8px; border-radius: 6px; background: var(--green-soft); color: var(--green); font: 12px 'DM Mono', monospace; }
 .status-conexao {
   display: inline-flex;
@@ -305,6 +306,7 @@ tbody tr:hover { background: var(--raised); }
 @media (max-width: 980px) {
   .barra-lateral { width: 225px; flex-basis: 225px; }
   .barra-superior, .conteudo { padding-left: 32px; padding-right: 32px; }
+  .tag-ano, .migalhas > span, .migalhas > i { display: none; }
   .grade-cartoes { grid-template-columns: repeat(2, 1fr); }
   .mapa-layout { grid-template-columns: 1fr; }
 }
