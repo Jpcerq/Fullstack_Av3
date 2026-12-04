@@ -1,0 +1,13 @@
+cenario,codigo_ibge,bairro,ievs,posicao,total_bairros
+Base (pesos iguais 1/3),2927408018,Beiru/Tancredo Neves,0.4393,85,167
+Base (pesos iguais 1/3),2927408117,Pernambués,0.3802,121,167
+Renda 50%,2927408018,Beiru/Tancredo Neves,0.5238,96,167
+Renda 50%,2927408117,Pernambués,0.469,117,167
+Habitação 50%,2927408018,Beiru/Tancredo Neves,0.3755,90,167
+Habitação 50%,2927408117,Pernambués,0.3196,123,167
+Entorno 50%,2927408018,Beiru/Tancredo Neves,0.4185,72,167
+Entorno 50%,2927408117,Pernambués,0.352,123,167
+Sem entorno (renda e habitação),2927408018,Beiru/Tancredo Neves,0.4807,102,167
+Sem entorno (renda e habitação),2927408117,Pernambués,0.4366,116,167
+Normalização por percentil (pesos iguais),2927408018,Beiru/Tancredo Neves,0.5349,78,167
+Normalização por percentil (pesos iguais),2927408117,Pernambués,0.3909,120,167
