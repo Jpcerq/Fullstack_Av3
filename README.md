@@ -9,6 +9,13 @@ de Salvador/BA:
 - **Beiru/Tancredo Neves**
 - **Pernambués**
 
+## Equipe
+
+- Andrei Boulhosa de Sant'Anna
+- João Pedro Guimarães
+- Gabriel Riccio Duran
+- Victor Marinho
+
 ## Questão norteadora
 
 > Como integrar dados públicos do IBGE, IPEA e EPE em uma aplicação web capaz de caracterizar,
@@ -69,6 +76,7 @@ IBGE / IPEA / EPE → ETL (Python) → Supabase (PostgreSQL + API) → Dashboard
 
 - ETL reproduzível em [`etl/`](etl/README.md) → `supabase/seed.sql`
 - Relatório de qualidade: [`docs/relatorio-qualidade.md`](docs/relatorio-qualidade.md)
+- **Relatório comparativo dos bairros:** [`docs/relatorio-comparativo.md`](docs/relatorio-comparativo.md)
 - 42 indicadores, 1.765 observações, 2 bairros + 172 setores censitários + 8 UDHs
 
 ## Rodar localmente
@@ -82,5 +90,6 @@ npm run dev
 
 ## Status
 
-Etapas 1 a 6 e 8 concluídas no repositório. Falta publicar: rodar o SQL no Supabase e configurar
-as variáveis na Vercel (ver `docs/publicacao.md`).
+Etapas 1 a 7 concluídas: banco populado no Supabase e aplicação publicada na Vercel.
+Etapa 8: desafio analítico, IEVS e [relatório comparativo](docs/relatorio-comparativo.md) concluídos;
+falta a apresentação.
