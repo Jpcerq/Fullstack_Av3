@@ -49,7 +49,7 @@ export default function Layout() {
         </nav>
 
         <div className="barra-lateral__rodape">
-          <span className="barra-lateral__ano">BASE DE DADOS</span>
+          <span className="barra-lateral__ano">Base de dados</span>
           <strong>Censo Demográfico 2022</strong>
           <small>IBGE · IPEA · EPE</small>
         </div>
@@ -57,9 +57,9 @@ export default function Layout() {
 
       <div className="conteudo-app">
         <header className="barra-superior">
-          <div className="migalhas"><span>PAINEL TERRITORIAL</span><i>/</i><strong>Salvador · BA</strong></div>
+          <div className="migalhas"><span>Painel territorial</span><i>/</i><strong>Salvador · BA</strong></div>
           <div className="barra-superior__acoes">
-            <span className="tag-ano">DADOS DE 2022</span>
+            <span className="tag-ano">Dados de 2022</span>
             <StatusConexao compacto />
           </div>
         </header>
