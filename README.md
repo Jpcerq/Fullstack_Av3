@@ -9,6 +9,13 @@ de Salvador/BA:
 - **Beiru/Tancredo Neves**
 - **Pernambués**
 
+## Equipe
+
+- Andrei Boulhosa de Sant'Anna
+- João Pedro Guimarães
+- Gabriel Riccio Duran
+- Victor Marinho
+
 ## Questão norteadora
 
 > Como integrar dados públicos do IBGE, IPEA e EPE em uma aplicação web capaz de caracterizar,
@@ -82,5 +89,5 @@ npm run dev
 
 ## Status
 
-Etapas 1 a 6 e 8 concluídas no repositório. Falta publicar: rodar o SQL no Supabase e configurar
-as variáveis na Vercel (ver `docs/publicacao.md`).
+Etapas 1 a 7 concluídas: banco populado no Supabase e aplicação publicada na Vercel.
+Etapa 8: desafio analítico e IEVS concluídos; relatório comparativo em andamento.

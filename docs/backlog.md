@@ -29,7 +29,7 @@ Legenda: `[ ]` pendente · `[~]` em andamento · `[x]` concluído
 - [x] Modelar tabelas (territórios, fontes, indicadores, observações, análises)
 - [x] Criar esquema SQL / migrations
 - [x] Configurar políticas de acesso (RLS)
-- [~] Importar dados reais (`supabase/seed.sql` gerado e testado; falta rodar no projeto)
+- [x] Importar dados reais (`supabase/seed.sql` executado no projeto `jntrggdltcmydgkgupzs`: 1.765 observações)
 - [x] Consultas SQL por bairro, ano, fonte e dimensão (`supabase/consultas.sql`)
 
 ## Etapa 5 — Frontend
@@ -48,9 +48,9 @@ Legenda: `[ ]` pendente · `[~]` em andamento · `[x]` concluído
 - [x] Pelo menos 6 visualizações funcionais (9 gráficos + mapa)
 
 ## Etapa 7 — Deploy
-- [~] Conectar GitHub à Vercel (https://fullstack-av3.vercel.app/)
-- [ ] Configurar variáveis de ambiente
-- [ ] Testar build e atualização por commit
+- [x] Conectar GitHub à Vercel (https://fullstack-av3.vercel.app/)
+- [x] Configurar variáveis de ambiente (`VITE_SUPABASE_URL` e `VITE_SUPABASE_PUBLISHABLE_KEY`, somente chave pública)
+- [x] Testar build e atualização por commit (merge do PR #6 na `main` publicado automaticamente)
 
 ## Etapa 8 — Análise e apresentação
 - [x] Responder ao desafio analítico (8 perguntas)
