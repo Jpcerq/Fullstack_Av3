@@ -10,12 +10,17 @@ export const CODIGOS = {
 }
 
 // Cores fixas por território (a cor acompanha o território, nunca a posição).
-// Três primeiros slots da paleta categórica validada (seguros para daltonismo).
+// Cores da paleta do site: verde e laranja para os bairros (contraste de luminosidade alto,
+// legível para daltonismo) e cinza para Salvador, que aparece só como referência.
 export const CORES = {
-  [CODIGOS.beiru]: '#257de0',
-  [CODIGOS.pernambues]: '#f47230',
-  [CODIGOS.salvador]: '#00b894',
+  [CODIGOS.beiru]: '#1f6b57',
+  [CODIGOS.pernambues]: '#e07b39',
+  [CODIGOS.salvador]: '#b3bcb6',
 }
+
+// Cores auxiliares dos gráficos.
+export const GRADE = '#e4e8df'
+export const REFERENCIA = '#66726e'
 
 export const NOMES_CURTOS = {
   [CODIGOS.beiru]: 'Beiru/Tancredo Neves',
